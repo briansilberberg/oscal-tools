@@ -1,4 +1,4 @@
-FROM ruby:2.5.1-alpine3.7
+FROM ruby:2.7-alpine
 LABEL maintainer="bssilbe@evoforge.org"
 
 ENV LANG C.UTF-8

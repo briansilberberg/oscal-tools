@@ -1,4 +1,4 @@
-FROM ruby:2.5.1-alpine3.7
+FROM ruby:2.7-alpine
 LABEL maintainer="brian.silberberg@gmail.com"
 
 ENV LANG C.UTF-8
