@@ -247,27 +247,29 @@ Trying to load rev 5
 			 
 			the_item = the_item.strip
 			if (the_item != "")
-				if (the_sc.control_class == "SP800-53-enhancement")
-					the_item = the_item.gsub "(i)", "a."
-					the_item = the_item.gsub "(ii)", "b."
-					the_item = the_item.gsub "(iii)", "c."
-					the_item = the_item.gsub "(iv)", "d."
-					the_item = the_item.gsub "(v)", "e."
-				else
-					the_item = the_item.gsub "(i)", "1."
-					the_item = the_item.gsub "(ii)", "2."
-					the_item = the_item.gsub "(iii)", "3."
-					the_item = the_item.gsub "(iv)", "4."
-					the_item = the_item.gsub "(v)", "5."
-					the_item = the_item.gsub "(vi)", "6."
-					
+				# create_statement above rewrites enhancement labels (a)..(g) into
+				# romans (i)..(vii), so the mapping back has to cover the same
+				# range. It previously stopped at (v) for enhancements and (vi)
+				# otherwise, and any label past the end fell through untouched --
+				# the leading "(" then became the item letter, producing ids like
+				# "ac-2_smt_(" and names like "AC-2(.".
+				SharedFunctions::ROMAN_ITEM_LABELS.each_with_index do |roman, idx|
+					replacement = (the_sc.control_class == "SP800-53-enhancement") ? "#{(97 + idx).chr}." : "#{idx + 1}."
+					the_item = the_item.gsub("(#{roman})", replacement)
 				end
+
+				# Belt and braces: a parenthesised alphabetic label that survived
+				# the mapping must not be taken literally as the item letter.
+				the_item = the_item.sub(/\A\(([a-z]+)\)\s*/) { "#{$1}. " }
 		
 				checkParam(the_item, the_sc)
 				%>the_item - <%= the_item %> <br><%
 				
-				the_letter = the_item[0,1]
-				
+				# Take the whole label, not just its first character, so multi
+				# character labels ("10.") are not truncated to "1".
+				leading_label = the_item.match(/\A([a-z]+|[0-9]+)\./)
+				the_letter = leading_label ? leading_label[1] : the_item[0,1]
+
 				abv = the_sc.control_id
 				newabv = abv.gsub (/([A-Z]+)/) { |str| str.downcase }
 				%>the_letter - <%= the_letter %> <br><%

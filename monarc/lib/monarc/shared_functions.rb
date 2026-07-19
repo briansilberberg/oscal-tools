@@ -1,5 +1,11 @@
 module SharedFunctions
   include Rails.application.routes.url_helpers
+
+  # Ordered roman numeral item labels used by the 800-53 text importers.
+  # The importers rewrite enhancement labels (a)..(g) into romans and then
+  # map them back to letters or numbers; both directions must cover the same
+  # range or an unmapped label ends up as the item id (eg "ac-2_smt_(").
+  ROMAN_ITEM_LABELS = %w[i ii iii iv v vi vii viii ix x].freeze
    
    def default_url_options
      Rails.application.routes.default_url_options
