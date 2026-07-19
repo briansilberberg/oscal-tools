@@ -1,6 +1,5 @@
 class CreateStatements < ActiveRecord::Migration[5.2]
   def change
-    drop_table :statements
     create_table :statements do |t|
       t.string :statement_id
       t.references :params, foreign_key: true

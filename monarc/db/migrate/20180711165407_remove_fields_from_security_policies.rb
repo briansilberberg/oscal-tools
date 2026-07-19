@@ -1,9 +1,12 @@
 class RemoveFieldsFromSecurityPolicies < ActiveRecord::Migration[5.2]
   def change
     
-    #remove_foreign_key :security_policies, name: "fk_rails_62a21c8dbc"
-    #remove_foreign_key :security_policies, name: "fk_rails_1d2ec8ffd5"
-    #remove_foreign_key :security_policies, name: "fk_rails_37782118b2"
+    # The indexes below back these foreign keys, so the FKs must go first.
+    # Keyed by column rather than the generated fk_rails_* names, which are
+    # not stable across a from-scratch rebuild.
+    remove_foreign_key :security_policies, column: :requirements_id
+    remove_foreign_key :security_policies, column: :security_controls_id
+    remove_foreign_key :security_policies, column: :security_control_families_id
     remove_index :security_policies, name: "index_security_policies_on_requirements_id"
     remove_index :security_policies, name: "index_security_policies_on_security_controls_id"
     remove_index :security_policies, name: "index_security_policies_on_security_control_families_id"

@@ -2,7 +2,7 @@ FROM ruby:2.5.1-alpine3.7
 LABEL maintainer="bssilbe@evoforge.org"
 
 ENV LANG C.UTF-8
-ENV APP_ROOT /espresso
+ENV APP_ROOT /monarc
 
 WORKDIR $APP_ROOT
 

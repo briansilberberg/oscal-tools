@@ -1,0 +1,26 @@
+FROM ruby:2.5.1-alpine3.7
+LABEL maintainer="brian.silberberg@gmail.com"
+
+ENV LANG C.UTF-8
+ENV APP_ROOT /monarc
+
+WORKDIR $APP_ROOT
+
+# Local development: no asset precompile / SECRET_KEY_BASE required.
+ENV RAILS_ENV development
+ENV RAILS_LOG_TO_STDOUT true
+
+# Gemfile.lock is gitignored in this repo, so glob it rather than requiring it.
+# bundle install resolves and writes the lock during the build.
+COPY Gemfile Gemfile.loc[k] $APP_ROOT/
+
+# tzdata is required by activesupport; mariadb-dev builds the mysql2 native ext;
+# git is required by the git-version gem.
+RUN apk --update add mariadb-dev make gcc libc-dev nodejs tzdata git && \
+    rm -rf /var/cache/apk/* && \
+    bundle install --jobs 20 --retry 5
+
+COPY . $APP_ROOT/
+
+EXPOSE 3000
+CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3000"]

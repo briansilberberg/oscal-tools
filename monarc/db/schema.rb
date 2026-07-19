@@ -378,6 +378,13 @@ ActiveRecord::Schema.define(version: 2018_11_15_194928) do
     t.index ["security_control_id"], name: "index_statements_on_security_control_id"
   end
 
+  add_foreign_key "assessment_objects", "assessment_objects", column: "parent_id"
+  add_foreign_key "assessment_objects", "assessments", name: "assessment_objects_assessment_id_fk", on_delete: :cascade
+  add_foreign_key "assessment_objects", "requirements", name: "assessment_objects_requirement_id_fk", on_delete: :cascade
+  add_foreign_key "assessment_objects", "security_controls", name: "assessment_objects_security_control_id_fk", on_delete: :cascade
+  add_foreign_key "assessments", "assessments", column: "parent_id"
+  add_foreign_key "assessments", "requirements", name: "assessments_requirement_id_fk", on_delete: :cascade
+  add_foreign_key "assessments", "security_controls", name: "assessments_security_control_id_fk", on_delete: :cascade
   add_foreign_key "component_domains", "components"
   add_foreign_key "component_domains", "domain_environments"
   add_foreign_key "components", "components", column: "parent_id"
@@ -395,6 +402,13 @@ ActiveRecord::Schema.define(version: 2018_11_15_194928) do
   add_foreign_key "control_overlays", "security_controls"
   add_foreign_key "control_overlays", "security_policies"
   add_foreign_key "data_classifications", "data_classifications", column: "parent_id"
+  add_foreign_key "docs", "providers"
+  add_foreign_key "docs", "security_policies", name: "docs_security_policy_id_fk", on_delete: :cascade
+  add_foreign_key "domain_environments", "domain_environments", column: "parent_id"
+  add_foreign_key "domain_environments", "providers"
+  add_foreign_key "guidances", "guidances", column: "parent_id"
+  add_foreign_key "guidances", "requirements", name: "guidances_requirement_id_fk", on_delete: :cascade
+  add_foreign_key "guidances", "security_controls", name: "guidances_security_control_id_fk", on_delete: :cascade
   add_foreign_key "items", "items", column: "parent_id"
   add_foreign_key "items", "statements", name: "items_statement_id_fk", on_delete: :cascade
   add_foreign_key "labels", "labels", column: "parent_id"

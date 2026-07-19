@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mariadb:10.3.9
+    environment:
+      MYSQL_ROOT_PASSWORD: monarc
+      MYSQL_DATABASE: monarc
+      MYSQL_USER: monarc
+      MYSQL_PASSWORD: monarc
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pmonarc"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      # Rails runs as root in the container; the app connects as root so that
+      # rake db:create can create both monarc and monarc_test.
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: monarc
+      DB_NAME: monarc
+      RAILS_ENV: development
+    # Live-mount the source so code edits take effect without rebuilding.
+    # Gems live in /usr/local/bundle, so they are not shadowed by this mount.
+    volumes:
+      - .:/monarc
+    ports:
+      # Host 3001 -> container 3000; host 3000 is taken by grafana.
+      - "3001:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

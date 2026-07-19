@@ -115,6 +115,10 @@ gem 'seed_dump'
 gem 'nokogiri'
 gem 'awesome_print'
 
+# Transitive deps that must stay on the last release supporting Ruby 2.5.
+# Without these pins bundler resolves to versions requiring Ruby >= 3.0.
+gem 'ffi', '~> 1.15.5'
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]

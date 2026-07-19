@@ -8,9 +8,19 @@ class AddForeignKeys < ActiveRecord::Migration[5.2]
     add_foreign_key "docs", "security_policies", name: "docs_security_policy_id_fk", on_delete: :cascade
     add_foreign_key "guidances", "requirements", name: "guidances_requirement_id_fk", on_delete: :cascade
     add_foreign_key "guidances", "security_controls", name: "guidances_security_control_id_fk", on_delete: :cascade
-    add_foreign_key "impact_levels", "profiles", name: "impact_levels_profile_id_fk", on_delete: :cascade
-    add_foreign_key "impact_levels", "security_controls", name: "impact_levels_security_control_id_fk", on_delete: :cascade
-    add_foreign_key "impact_levels", "security_policies", name: "impact_levels_security_policy_id_fk", on_delete: :cascade
+    # impact_levels and profiles are never created by any migration (they were
+    # built by hand on the original database), so skip them on a fresh build.
+    if table_exists?(:impact_levels)
+      if table_exists?(:profiles) && !foreign_key_exists?(:impact_levels, :profiles)
+        add_foreign_key "impact_levels", "profiles", name: "impact_levels_profile_id_fk", on_delete: :cascade
+      end
+      unless foreign_key_exists?(:impact_levels, :security_controls)
+        add_foreign_key "impact_levels", "security_controls", name: "impact_levels_security_control_id_fk", on_delete: :cascade
+      end
+      unless foreign_key_exists?(:impact_levels, :security_policies)
+        add_foreign_key "impact_levels", "security_policies", name: "impact_levels_security_policy_id_fk", on_delete: :cascade
+      end
+    end
     add_foreign_key "items", "items", column: "parent_item_id", name: "items_parent_item_id_fk", on_delete: :cascade
     add_foreign_key "items", "statements", name: "items_statement_id_fk", on_delete: :cascade
     add_foreign_key "objectives", "objectives", column: "parent_objective_id", name: "objectives_parent_objective_id_fk", on_delete: :cascade
@@ -20,7 +30,11 @@ class AddForeignKeys < ActiveRecord::Migration[5.2]
     add_foreign_key "params", "params", column: "parent_id", name: "params_parent_id_fk", on_delete: :cascade
     add_foreign_key "params", "security_controls", name: "params_security_control_id_fk", on_delete: :cascade
     add_foreign_key "params", "statements", name: "params_statement_id_fk", on_delete: :cascade
-    add_foreign_key "related_controls", "security_controls", name: "related_controls_security_control_id_fk", on_delete: :cascade
+    # related_controls is never created by any migration (it was built by hand
+    # on the original database), so skip it on a fresh build.
+    if table_exists?(:related_controls) && !foreign_key_exists?(:related_controls, :security_controls)
+      add_foreign_key "related_controls", "security_controls", name: "related_controls_security_control_id_fk", on_delete: :cascade
+    end
     add_foreign_key "related_refs", "refs", name: "related_refs_ref_id_fk", on_delete: :cascade
     add_foreign_key "requirements", "security_controls", name: "requirements_security_control_id_fk", on_delete: :cascade
     add_foreign_key "requirements", "security_policies", name: "requirements_security_policy_id_fk", on_delete: :cascade

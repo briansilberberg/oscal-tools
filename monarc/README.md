@@ -38,6 +38,31 @@ After installing the required OS packages, either clone or download the project 
 The Monarc application requires a MySQL or MariaDB server.  Other SQL-based servers may work but have not been tested.  We recommend creating a separate mysql user account for use by the app.
 
 
+### Local development with Docker Compose
+
+The quickest way to get a working instance. Requires only Docker; no local Ruby,
+MariaDB, or Java install.
+
+```
+cd monarc
+docker compose up -d db          # MariaDB 10.3.9
+docker compose run --rm web bundle exec rake db:create
+docker compose run --rm web bundle exec rake db:schema:load
+docker compose up -d web
+```
+
+The app is then served on <http://localhost:3001> (host port 3001 maps to the
+container's 3000; 3000 is left free for other services).
+
+Use `db:schema:load` rather than `db:migrate` for a new database — `db/schema.rb`
+is the authoritative schema, and it is what `rake db:setup` loads.
+
+The source directory is bind-mounted into the container, so code edits take
+effect without rebuilding. Rebuild (`docker compose build web`) only after
+changing the `Gemfile`.
+
+To load sample data afterwards: `docker compose run --rm web bundle exec rake db:seed`.
+
 ### Configuration
 
 General configuration is stored in `config/settings.yml` and `config/settings/#{environment}.yml`.  Precedence of these files is defined by the [config gem](https://github.com/railsconfig/config#accessing-the-settings-object).  These files are under version control, so we recommend creating `config/settings.local.yml` and/or `config/settings/#{environment}.local.yml`, especially if you plan to contribute to the project.  At a minimum, you'll need to configure the mysql section to match your database server, but most other settings should work out of the box.

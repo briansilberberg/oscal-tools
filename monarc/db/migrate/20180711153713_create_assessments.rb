@@ -4,7 +4,10 @@ class CreateAssessments < ActiveRecord::Migration[5.2]
     create_table :assessments do |t|
       t.string :assesment_id
       t.string :method
-      t.references :assesment_objects, foreign_key: true
+      # No foreign_key: :assesment_objects (sic) never exists as a table; the
+      # real assessment_objects table is created by a later migration, and
+      # 20180716171116 removes this column outright.
+      t.references :assesment_objects
 
       t.timestamps
     end

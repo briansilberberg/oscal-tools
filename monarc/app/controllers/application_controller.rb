@@ -1,4 +1,4 @@
-require './lib/espresso/shared_functions'
+require './lib/monarc/shared_functions'
 
 class ApplicationController < ActionController::Base
   include Response

@@ -62,24 +62,24 @@ end %>
 			name = "Label Objects"
 			doc_type = "label_objects"
 			description = "Step 1 - Setup Server - Install Labels"
-			provider = Provider.find_or_create_by(name: "Espresso")
+			provider = Provider.find_or_create_by(name: "Monarc")
 		elsif (file_name.include? "domain_objects") && (file_name.include? ".csv")
 			name = "Domain Objects"
 			doc_type = "domain_objects"
 			description = "Step 2 - Setup Server - Install Domain"
-			provider = Provider.find_or_create_by(name: "Espresso")
+			provider = Provider.find_or_create_by(name: "Monarc")
 		elsif (file_name.include? "component_objects") && (file_name.include? ".csv")
 			name = "Component Objects"
 			name = file_name
 			doc_type = "component_objects"
 			description = "Step 3 - Setup Server - Install Components "
-			provider = Provider.find_or_create_by(name: "Espresso")
+			provider = Provider.find_or_create_by(name: "Monarc")
 		elsif (file_name.include? "provider_objects") && (file_name.include? ".csv")
 			name = "Provider Objects"
 			name = file_name
 			doc_type = "component_objects"
 			description = "Step 4 - Setup Server - Install Providers"
-			provider = Provider.find_or_create_by(name: "Espresso")
+			provider = Provider.find_or_create_by(name: "Monarc")
 		elsif (file_name.include? "_catalog.xml")
 			name = "OSCAL Catalog" 
 			doc_type = "oscal"
@@ -133,7 +133,7 @@ end %>
 			name = "CNSS 1253 CSV"
 			doc_type = "1253.csv"
 			description = "Step 5.8 - Setup Security Controls - 1253 for Security Controls in CSV"
-			provider = Provider.find_or_create_by(name: "Espresso")
+			provider = Provider.find_or_create_by(name: "Monarc")
 		elsif (file_name.include? "intellegence_overlay")
 			name = "ODNI Intellegence Overlay"
 			doc_type = "intellegence_overlay_csv"
