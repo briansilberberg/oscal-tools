@@ -6,7 +6,11 @@
 
 # Ignore bundler config.
 /.bundle
-Gemfile.lock
+
+# Gemfile.lock is committed. This app pins Ruby 2.5.1, and several
+# transitive deps have since published releases that require Ruby >= 3.0 or
+# a newer nodejs than the base image provides, so an unlocked resolve does
+# not reproduce a working bundle.
 
 # Ignore all logfiles and tempfiles.
 /log/*

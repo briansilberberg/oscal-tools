@@ -42,7 +42,9 @@ gem 'jquery-datatables' , '1.10.19.1'
 #http://ajahongir.github.io/ajax-datatables-rails/
 gem 'ajax-datatables-rails'
 gem 'rails_script'
-gem 'js-routes'
+# js-routes 2.x uses sorbet runtime types (T::Class) that will not load on
+# Ruby 2.5, which breaks application.js entirely.
+gem 'js-routes', '~> 1.4.9'
 gem 'responders' # if you are using rails 4.2+
 
 
@@ -118,6 +120,14 @@ gem 'awesome_print'
 # Transitive deps that must stay on the last release supporting Ruby 2.5.
 # Without these pins bundler resolves to versions requiring Ruby >= 3.0.
 gem 'ffi', '~> 1.15.5'
+
+# alpine 3.7 only packages nodejs 8. autoprefixer-rails 10.x refuses to run
+# on it outright, and 9.8 throws "Cannot read property 'version' of
+# undefined" from its bundled postcss, so every stylesheet fails to compile
+# and the app serves a sprockets error page instead of CSS. Pinned exactly:
+# 9.1.0 is verified working against nodejs 8, 9.1.4 already fails, so a
+# pessimistic constraint is not safe here.
+gem 'autoprefixer-rails', '9.1.0'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
