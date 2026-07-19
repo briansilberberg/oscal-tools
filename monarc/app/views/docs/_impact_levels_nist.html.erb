@@ -18,10 +18,10 @@
 	  title=  the_file["profile"]["title"]
 	   if (title.include? "MODERATE")
 	   		level = "M"
-	   		option_level  = OverlayFieldOption.set_overlay_option(nist_impact_level, "Low")
+	   		option_level  = OverlayFieldOption.set_overlay_option(nist_impact_level, "Moderate")
 	   elsif (title.include? "LOW")
 	   		level ="L"
-	   		option_level = OverlayFieldOption.set_overlay_option(nist_impact_level, "Moderate")
+	   		option_level = OverlayFieldOption.set_overlay_option(nist_impact_level, "Low")
 	   else
 	   		level = "H"
 	   		option_level = OverlayFieldOption.set_overlay_option(nist_impact_level, "High")
